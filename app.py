@@ -11,8 +11,8 @@ ENDPOINT = "https://ai-foundry-02.cognitiveservices.azure.com/"
 DEPLOYMENT_NAME = "gpt-4.1-mini"
 API_VERSION = "2024-12-01-preview"
 
-# Sidebar for Key entry
-api_key = st.sidebar.text_input("Enter Azure API Key:", type="password")
+# Key comes from Streamlit secrets — never shown to the user
+api_key = st.secrets["AZURE_API_KEY"]
 
 # Mövenpick System Prompt
 SYSTEM_PROMPT = """
@@ -28,10 +28,6 @@ Key Information:
 
 Always be polite, warm, professional, and helpful.
 """
-
-if not api_key:
-    st.info("Please enter your Azure API Key in the sidebar to start chatting.", icon="🔑")
-    st.stop()
 
 # Initialize Azure OpenAI Client
 client = AzureOpenAI(
